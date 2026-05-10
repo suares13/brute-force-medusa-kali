@@ -22,7 +22,7 @@
 
 ## 📖 Sobre o Projeto
 
-Este projeto faz parte de um desafio prático de cibersegurança com foco em **auditoria de senhas e ataques de força bruta**. O objetivo é entender como atacantes tentam obter acesso não autorizado a sistemas por meio de tentativas automatizadas de login, e — mais importante — **como nos defender dessas ameaças**.
+Este projeto faz parte de um desafio prático de cibersegurança com foco em **auditoria de senhas e ataques de força bruta**. O objetivo é entender como atacantes tentam obter acesso não autorizado a sistemas por meio de tentativas automatizadas de login, e  mais importante: **como nos defender dessas ameaças**.
 
 Os testes foram realizados em um ambiente virtualizado e isolado, sem nenhum impacto em sistemas reais.
 
@@ -47,12 +47,12 @@ Os testes foram realizados em um ambiente virtualizado e isolado, sem nenhum imp
 ┌──────────────────────────────────────────────────────────┐
 │                     VirtualBox                           │
 │                                                          │
-│  ┌─────────────────┐        ┌──────────────────────┐    │
-│  │   Kali Linux    │        │   Metasploitable 2   │    │
-│  │  (Atacante)     │◄──────►│    (Alvo/Vítima)     │    │
-│  │  192.168.56.101 │  Rede  │   192.168.56.102     │    │
-│  │                 │ Interna│                      │    │
-│  └─────────────────┘        └──────────────────────┘    │
+│  ┌─────────────────┐        ┌──────────────────────┐     │
+│  │   Kali Linux    │        │   Metasploitable 2   │     │
+│  │  (Atacante)     │◄──────►│    (Alvo/Vítima)     │     │
+│  │  192.168.56.101 │  Rede  │   192.168.56.102     │     │
+│  │                 │ Interna│                      │     │
+│  └─────────────────┘        └──────────────────────┘     │
 │                    Host-Only Network                     │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -64,7 +64,7 @@ Os testes foram realizados em um ambiente virtualizado e isolado, sem nenhum imp
 | VM 1              | Kali Linux 2024.x   | 192.168.56.101  | Atacante       |
 | VM 2              | Metasploitable 2    | 192.168.56.102  | Alvo (vítima)  |
 
-### Configuração do VirtualBox — Passo a Passo
+### Configuração do VirtualBox - Passo a Passo
 
 **1. Criar a rede Host-Only:**
 ```
@@ -160,7 +160,7 @@ O serviço FTP (File Transfer Protocol) do Metasploitable 2 utiliza credenciais 
 ### Objetivo
 Descobrir a senha do usuário `msfadmin` no serviço FTP da máquina-alvo.
 
-### Passo 1 — Confirmar que o FTP está ativo
+### Passo 1 - Confirmar que o FTP está ativo
 
 ```bash
 nmap -p 21 -sV 192.168.56.102
@@ -172,7 +172,7 @@ PORT   STATE SERVICE VERSION
 21/tcp open  ftp     vsftpd 2.3.4
 ```
 
-### Passo 2 — Criar a wordlist de senhas
+### Passo 2 - Criar a wordlist de senhas
 
 ```bash
 # Criar arquivo de senhas para teste
@@ -190,7 +190,7 @@ test
 EOF
 ```
 
-### Passo 3 — Executar o ataque com Medusa
+### Passo 3 - Executar o ataque com Medusa
 
 ```bash
 medusa \
@@ -232,12 +232,12 @@ ftp> quit
 
 ### Análise do Resultado
 - ✅ Credencial encontrada: `msfadmin:msfadmin`
-- ⚠️ A senha é idêntica ao nome de usuário — vulnerabilidade crítica
+- ⚠️ A senha é idêntica ao nome de usuário - vulnerabilidade crítica
 - ⏱️ Tempo de ataque: < 5 segundos com wordlist pequena
 
 ---
 
-## 🌐 Cenário 2 — Formulário Web com DVWA
+## 🌐 Cenário 2 - Formulário Web com DVWA
 
 ### Contexto
 DVWA (Damn Vulnerable Web Application) é uma aplicação web intencionalmente vulnerável. Neste cenário, simulamos um ataque de força bruta em um formulário de login HTTP.
@@ -245,7 +245,7 @@ DVWA (Damn Vulnerable Web Application) é uma aplicação web intencionalmente v
 ### Objetivo
 Descobrir a senha de acesso à página de login do DVWA usando força bruta HTTP.
 
-### Passo 1 — Acessar o DVWA e configurar o nível de segurança
+### Passo 1 - Acessar o DVWA e configurar o nível de segurança
 
 ```
 URL: http://192.168.56.102/dvwa
@@ -255,7 +255,7 @@ Senha padrão: password
 Configurar: DVWA Security → Nível: Low
 ```
 
-### Passo 2 — Identificar os parâmetros do formulário de login
+### Passo 2 - Identificar os parâmetros do formulário de login
 
 ```bash
 # Usar curl para inspecionar o formulário
@@ -271,7 +271,7 @@ Parâmetros identificados:
 - Token CSRF: user_token (quando presente)
 ```
 
-### Passo 3 — Executar força bruta HTTP com Medusa
+### Passo 3 - Executar força bruta HTTP com Medusa
 
 ```bash
 medusa \
@@ -298,7 +298,7 @@ hydra \
   -t 4 -V
 ```
 
-### Passo 4 — Validar o acesso
+### Passo 4 - Validar o acesso
 
 ```bash
 # Confirmar login com as credenciais encontradas
@@ -319,15 +319,15 @@ Welcome to Damn Vulnerable Web Application!
 
 ---
 
-## 🖧 Cenário 3 — Password Spraying em SMB
+## 🖧 Cenário 3 - Password Spraying em SMB
 
 ### Contexto
-SMB (Server Message Block) é um protocolo de compartilhamento de arquivos em rede. Este cenário combina **enumeração de usuários** seguida de **password spraying** — técnica que testa uma senha por vez em múltiplos usuários para evitar bloqueio de conta.
+SMB (Server Message Block) é um protocolo de compartilhamento de arquivos em rede. Este cenário combina **enumeração de usuários** seguida de **password spraying**, técnica que testa uma senha por vez em múltiplos usuários para evitar bloqueio de conta.
 
 ### Objetivo
 Enumerar usuários do serviço SMB e testar uma senha fraca em múltiplos usuários.
 
-### Passo 1 — Enumeração de usuários com enum4linux
+### Passo 1 - Enumeração de usuários com enum4linux
 
 ```bash
 # Enumerar informações gerais do SMB
@@ -358,7 +358,7 @@ admin
 EOF
 ```
 
-### Passo 2 — Password Spraying com Medusa
+### Passo 2 - Password Spraying com Medusa
 
 ```bash
 # Testar UMA senha em VÁRIOS usuários (password spraying)
@@ -386,7 +386,7 @@ for senha in "msfadmin" "password" "123456" "admin"; do
 done
 ```
 
-### Passo 3 — Validar acesso SMB
+### Passo 3 - Validar acesso SMB
 
 ```bash
 # Listar compartilhamentos com credenciais válidas
@@ -464,7 +464,7 @@ A seguir, as principais contramedidas para cada vulnerabilidade explorada:
 | Tamanho mínimo         | 12 caracteres                                 |
 | Complexidade           | Maiúsculas, minúsculas, números e símbolos    |
 | Não reutilização       | Bloquear reuso das últimas 10 senhas          |
-| Expiração              | Máximo 90 dias (ou uso de MFA sem expiração) |
+| Expiração              | Máximo 90 dias (ou uso de MFA sem expiração)  |
 
 ### 2. Bloqueio por Tentativas (Account Lockout)
 
@@ -597,8 +597,8 @@ Ao usar o Medusa para simular ataques, fica claro que:
 | Técnica           | Estratégia                              | Risco de Bloqueio |
 |-------------------|-----------------------------------------|-------------------|
 | Força Bruta       | Muitas senhas → 1 usuário               | Alto              |
-| Password Spraying | 1 senha → Muitos usuários              | Baixo             |
-| Dicionário        | Lista curada de senhas → 1 ou N usuários | Médio             |
+| Password Spraying | 1 senha → Muitos usuários              | Baixo              |
+| Dicionário        | Lista curada de senhas → 1 ou N usuários | Médio            |
 
 ### Lição Principal
 
